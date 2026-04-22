@@ -1,0 +1,246 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Press Start 2P', cursive;
+    user-select: none;
+}
+
+#game-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through except on active menus */
+}
+
+/* Menus */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.title {
+    color: #fff;
+    text-shadow: 4px 4px 0 #000;
+    font-size: 48px;
+    margin-bottom: 40px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    background: #555;
+    color: #fff;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #888, inset -2px -2px 0 #333;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #666;
+}
+
+button:active {
+    box-shadow: inset 2px 2px 0 #333, inset -2px -2px 0 #888;
+}
+
+/* HUD */
+#hud {
+    width: 100%;
+    height: 100%;
+}
+
+#controls-help {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 9px;
+    line-height: 1.5;
+    text-shadow: 1px 1px 0 #000;
+    pointer-events: none;
+}
+
+#mode-label {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #fff;
+    font-size: 10px;
+    text-shadow: 1px 1px 0 #000;
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+}
+
+#crosshair::before, #crosshair::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+#crosshair::before {
+    top: 9px;
+    left: 0;
+    width: 20px;
+    height: 2px;
+}
+
+#crosshair::after {
+    top: 0;
+    left: 9px;
+    width: 2px;
+    height: 20px;
+}
+
+#debug-screen {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#hotbar {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 4px;
+    border: 2px solid #333;
+}
+
+.hotbar-slot {
+    width: 50px;
+    height: 50px;
+    background: rgba(100, 100, 100, 0.5);
+    border: 2px solid #555;
+    position: relative;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 1px 1px 0 #000;
+    white-space: pre-line;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.hotbar-slot.active {
+    border-color: #fff;
+}
+
+/* Inventory Overlay */
+#inventory-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+#stats-bars {
+    position: absolute;
+    left: 10px;
+    bottom: 70px;
+    color: #fff;
+    font-size: 12px;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.stat-bar {
+    margin-bottom: 6px;
+}
+
+#xp-bar-container {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 10px;
+    border: 2px solid #222;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#xp-bar {
+    width: 0%;
+    height: 100%;
+    background: #54d63f;
+}
+
+.inventory-grid, .crafting-grid {
+    width: min(540px, 92vw);
+    background: rgba(25, 25, 25, 0.92);
+    border: 2px solid #444;
+    padding: 12px;
+    margin: 8px;
+}
+
+.inventory-title {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.inventory-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+    gap: 8px;
+}
+
+.inv-item {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    padding: 8px;
+    margin: 0;
+    background: #444;
+}

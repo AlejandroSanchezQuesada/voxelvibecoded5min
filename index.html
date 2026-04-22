@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Voxel Craft</title>
+    <!-- Press Start 2P Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/ui.css">
+    <!-- Three.js and Simplex Noise -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simplex-noise@2.4.0/simplex-noise.min.js"></script>
+</head>
+<body>
+    <!-- Game Canvas Container -->
+    <div id="game-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        <!-- Start/Death Screen -->
+        <div id="menu-screen" class="screen">
+            <h1 class="title">VOXEL CRAFT</h1>
+            <button id="btn-play">Jugar</button>
+            <button id="btn-load">Cargar</button>
+            <button id="btn-options">Opciones</button>
+        </div>
+
+        <!-- In-game HUD -->
+        <div id="hud" style="display: none;">
+            <div id="controls-help">
+                WASD mover | Espacio saltar | Shift correr
+                <br>
+                Click izq romper | Click der colocar | E inventario
+                <br>
+                1-9 hotbar | Rueda cambiar slot | F3 debug | C creativo/vuelo
+            </div>
+            <!-- Crosshair -->
+            <div id="crosshair"></div>
+            
+            <!-- Debug Info (F3) -->
+            <div id="debug-screen" style="display: none;">
+                <p>FPS: <span id="debug-fps">0</span></p>
+                <p>XYZ: <span id="debug-xyz">0, 0, 0</span></p>
+                <p>Chunk: <span id="debug-chunk">0, 0</span></p>
+                <p>Bloques: <span id="debug-blocks">0</span></p>
+            </div>
+
+            <!-- Health & Hunger (Pixel art via canvas or css backgrounds) -->
+            <div id="stats-bars">
+                <div id="health-bar" class="stat-bar"></div>
+                <div id="hunger-bar" class="stat-bar"></div>
+            </div>
+
+            <!-- XP Bar -->
+            <div id="xp-bar-container">
+                <div id="xp-bar"></div>
+            </div>
+
+            <!-- Hotbar -->
+            <div id="hotbar">
+                <div class="hotbar-slot active"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+                <div class="hotbar-slot"></div>
+            </div>
+        </div>
+
+        <!-- Inventory Screen -->
+        <div id="inventory-screen" style="display: none;">
+            <div class="inventory-grid">
+                <!-- 9x4 grid -->
+            </div>
+            <div class="crafting-grid">
+                <!-- 3x3 + 1 result -->
+            </div>
+        </div>
+    </div>
+
+    <script defer src="js/renderer/textures.js"></script>
+    <script defer src="js/world/noise.js"></script>
+    <script defer src="js/world/structures.js"></script>
+    <script defer src="js/world/chunk.js"></script>
+    <script defer src="js/player/controls.js"></script>
+    <script defer src="js/player/physics.js"></script>
+    <script defer src="js/player/raycast.js"></script>
+    <script defer src="js/game/items.js"></script>
+    <script defer src="js/game/inventory.js"></script>
+    <script defer src="js/game/save.js"></script>
+    <script defer src="js/audio/sounds.js"></script>
+    <script defer src="js/renderer/entities.js"></script>
+    <script defer src="js/renderer/skybox.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+</html>
